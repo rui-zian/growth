@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#244d38">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="成长复利">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+  <title>成长复利 Growth</title>
+</head>
+<body>
+  <main>
+    <header>
+      <small>2026.11.30 · 四周年纪念赠礼</small>
+      <h1>成长复利 <span>Growth</span></h1>
+      <p>每天向前一点点。</p>
+    </header>
+    <p id="storage-status" role="status" hidden></p>
+    <section aria-labelledby="headline">
+      <input id="date" type="date" aria-label="打卡日期">
+      <h2 id="headline"></h2>
+      <progress id="progress" max="100" aria-label="任务完成率"></progress>
+      <div id="tasks"></div>
+      <form id="add" class="row">
+        <input id="newtask" aria-label="新任务名称" placeholder="添加自己的成长任务" required maxlength="80">
+        <button>添加</button>
+      </form>
+    </section>
+    <section aria-labelledby="records-title">
+      <h2 id="records-title">成长记录</h2>
+      <div class="stats">
+        <div><small>打卡天数</small><b id="days"></b></div>
+        <div><small>完成任务</small><b id="total"></b></div>
+        <div><small>连续打卡</small><b id="streak"></b></div>
+      </div>
+      <p>最近 28 天 · 颜色越深，完成率越高</p>
+      <div id="grid" class="grid" aria-label="最近 28 天"></div>
+    </section>
+    <section aria-labelledby="reflection-title">
+      <h2 id="reflection-title">今日复盘</h2>
+      <textarea id="note" aria-labelledby="reflection-title" placeholder="今天学到了什么？明天最重要的事是什么？"></textarea>
+      <p><small id="note-status">自动保存于当前设备</small></p>
+    </section>
+    <section aria-labelledby="goals-title">
+      <h2 id="goals-title">长期目标</h2>
+      <form id="goalform" class="row">
+        <input id="goalname" aria-label="长期目标名称" required maxlength="80" placeholder="新增目标">
+        <button>添加</button>
+      </form>
+      <div id="goals"></div>
+    </section>
+    <section aria-labelledby="timer-title">
+      <h2 id="timer-title">专注计时</h2>
+      <p id="clock" role="timer">25:00</p>
+      <div class="row">
+        <button id="start" type="button">开始</button>
+        <button id="reset" type="button" class="secondary">重置</button>
+      </div>
+      <p id="timer-status" role="status"></p>
+    </section>
+    <section aria-labelledby="backup-title">
+      <h2 id="backup-title">数据备份</h2>
+      <p>备份包含全部打卡记录、复盘和长期目标。导入前会请你确认覆盖。</p>
+      <div class="row backup-actions">
+        <button id="export" type="button">导出备份</button>
+        <label for="restore" class="secondary file-button">导入备份</label>
+        <input type="file" id="restore" accept=".json,application/json">
+      </div>
+      <p id="backup-status" role="status"></p>
+    </section>
+    <footer>保持好奇，持续创造。<br>赠予19岁的你</footer>
+  </main>
+</body>
+</html>
